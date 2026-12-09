@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای حدیث ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Tahoma,sans-serif;
+ background:linear-gradient(135deg,#26051d,#700c42,#24051e);
+ color:white;text-align:center;overflow-x:hidden;
+}
+.hearts span{
+ position:fixed;bottom:-50px;
+ animation:float 9s linear infinite;
+ opacity:.8;z-index:0;pointer-events:none;
+}
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+main{
+ position:relative;z-index:2;
+ width:90%;max-width:480px;
+ margin:65px auto;padding:30px 22px;
+ background:rgba(255,255,255,.09);
+ border:1px solid rgba(255,255,255,.2);
+ border-radius:28px;
+ box-shadow:0 0 45px #ff238655;
+ backdrop-filter:blur(12px);
+}
+h1{color:#ffb1d2;font-size:35px}
+h2{color:#ffd0e3;font-size:22px}
+p{line-height:2.3;font-size:16px}
+button{
+ border:0;border-radius:30px;
+ padding:14px 28px;margin:10px;
+ background:linear-gradient(90deg,#ff4089,#ff75ae);
+ color:white;font-size:16px;
+ cursor:pointer;font-weight:bold;
+ box-shadow:0 5px 20px #ff408955;
+}
+button:active{transform:scale(.96)}
+#letter,#secret{display:none}
+.bigheart{font-size:48px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<main>
+ <div class="bigheart">💗</div>
+ <h1>حدیث جانم</h1>
+ <h2>یه چیزی هست که باید بهت بگم...</h2>
+ <p>
+ بعضی آدم‌ها بدون اینکه خودشون بدونن،
+ با بودنشون دنیای آدم رو قشنگ‌تر می‌کنن...
+ </p>
+ <p>و تو یکی از همون آدم‌هایی ❤️</p>
+
+ <button onclick="openLetter()">نامه‌ات رو باز کن 💌</button>
+
+ <section id="letter">
+  <hr style="border-color:#ff9ac5">
+  <h2>برای خاص‌ترین دختر این دنیا 🌹</h2>
+  <p>
+  حدیث قشنگم...
+  <br>
+  نمی‌دونم چطوری بگم که وقتی اسم تو میاد،
+  یه لبخند ناخودآگاه روی لبم می‌شینه.
+  <br>
+  تو یه جور عجیبی بلدی حال آدم رو خوب کنی؛
+  حتی با یه پیام کوچیک، یه حرف ساده یا یه شیطنت بامزه‌ات!
+  <br>
+  راستش رو بخوای، دلم می‌خواد بیشتر بخندونمت،
+  بیشتر خوشحالت کنم و هر روز یه دلیل تازه
+  برای لبخند زدنت باشم.
+  <br>
+  فقط یه اعتراف کوچولو:
+  فکر کنم زیادی بهت وابسته شدم...
+  حالا خودت مسئول این همه لبخند منی! 😌❤️
+  <br>
+  دوستت دارم، بیشتر از چیزی که بشه با چند تا کلمه گفت.
+  </p>
+
+  <div class="bigheart">❤️</div>
+  <button onclick="showSecret()">یه سورپرایز دیگه دارم 😍</button>
+
+  <div id="secret">
+   <h2>یه راز کوچولو...</h2>
+   <p>
+   اگه قرار باشه هر روز از بین تمام اتفاق‌های دنیا
+   یکی رو انتخاب کنم،
+   باز هم انتخابم اینه که یه گوشه از دنیای تو باشم.
+   <br>
+   حالا یه لبخند بزن خانوم خوشگله! 💋
+   </p>
+   <div class="bigheart">💞</div>
+  </div>
+ </section>
+</main>
+
+<script>
+const emojis=["❤️","💗","💖","💕","💘","💝","🌹"];
+const area=document.getElementById("hearts");
+for(let i=0;i<35;i++){
+ const heart=document.createElement("span");
+ heart.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+ heart.style.left=Math.random()*100+"%";
+ heart.style.animationDuration=(6+Math.random()*8)+"s";
+ heart.style.animationDelay=Math.random()*8+"s";
+ heart.style.fontSize=(15+Math.random()*22)+"px";
+ area.appendChild(heart);
+}
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+}
+function showSecret(){
+ document.getElementById("secret").style.display="block";
+}
+</script>
+</body>
+</html>
